@@ -21,6 +21,7 @@
 #include "fireworks.h"
 #include "utils.h"
 #include <chrono>
+#include <csignal>
 
 void getWindowSize(int& width, int& height, std::vector<std::vector<std::string>>& screen, std::string bg){
    #ifdef _WIN32//windows
@@ -41,6 +42,12 @@ void getWindowSize(int& width, int& height, std::vector<std::vector<std::string>
 
     screen = std::vector<std::vector<std::string>>(height, std::vector<std::string>(width, bg));
 
+}
+
+void showCursor(int signal) {
+    // Réaffiche le curseur
+    std::cout << "\033[?25h" << std::flush;
+    std::exit(signal);
 }
 
 void resetScreen(std::vector<std::vector<std::string>>& screen, std::string bg) {
@@ -152,6 +159,7 @@ int main() {
     std::chrono::duration<float, std::milli>  remaining = 50ms;
 
     while (true) {
+        std::signal(SIGINT, showCursor);
         //make a realistic state of how much time has elapsed since last time to correctrly add it to spawnTimer
         nowTime = high_resolution_clock::now();
         float elapsedTime = std::chrono::duration<float, std::milli> (nowTime - previousTime).count();
@@ -188,6 +196,7 @@ int main() {
         if (remaining > milliseconds(0))
             std::this_thread::sleep_for(remaining);
     }
+    std::cout << "\033[?25h";
     return 0;
 }
 

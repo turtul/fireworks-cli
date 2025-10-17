@@ -3,10 +3,10 @@ This project is a simulation of fireworks right in your terminal. You can put it
 # Installation:
 ### Linux
 ```
-git clone https://github.com/Nerter29/fireworks-cli.git    
-cd fireworks-cli    
-chmod +x fireworks  
-./fireworks  
+git clone https://github.com/Nerter29/fireworks-cli.git
+cd fireworks-cli
+chmod +x fireworks
+./fireworks
 ```
 ### Windows
 (not recommended because it looks like a slide show)
@@ -16,9 +16,11 @@ extract the .zip
 double click on fireworks.exe  
 ##### if you have git installed :
 
-open your terminal and type :  
+open your terminal and type :
 ```
-git clone https://github.com/Nerter29/fireworks-cli.git  
-cd fireworks-cli  
-./fireworks.exe  
+git clone https://github.com/Nerter29/fireworks-cli.git
+cd fireworks-cli
+./fireworks.exe
 ```
+# Compile
+Compile instructions can be found in the file `compile.txt`.
